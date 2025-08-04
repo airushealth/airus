@@ -1,78 +1,26 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>AiRus Scan</title>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&display=swap" rel="stylesheet">
-  <style>
-    body {
-      font-family: 'Outfit', sans-serif;
-      background: #fafafa;
-      padding: 40px;
-      text-align: center;
-    }
-    h1 {
-      font-size: 2.5rem;
-      color: goldenrod;
-    }
-    textarea {
-      width: 70%;
-      height: 120px;
-      font-size: 1.1rem;
-      padding: 10px;
-      border-radius: 10px;
-      border: 1px solid #ccc;
-      margin-bottom: 20px;
-    }
-    button {
-      font-size: 1rem;
-      padding: 10px 20px;
-      background: goldenrod;
-      color: white;
-      border: none;
-      border-radius: 10px;
-      cursor: pointer;
-    }
-    .result {
-      margin-top: 30px;
-      font-size: 1.2rem;
-      color: #333;
-      background: #fff5e1;
-      padding: 20px;
-      border-radius: 12px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-    }
-  </style>
-</head>
-<body>
-  <h1>🩺 AI Health Scanner</h1>
-  <form action="/scan" method="POST">
-    <p>Describe your symptoms (e.g., chest pain, cough, fatigue):</p>
-    <textarea name="symptoms" placeholder="Enter your health condition here..." required></textarea><br>
-    <button type="submit">Analyze Now</button>
-  </form>
-
-  <% if (typeof result !== 'undefined') { %>
-    <div class="result">
-      <strong>Your Symptoms:</strong> <%= symptoms %><br><br>
-      <strong>AI Suggestion:</strong><br>
-      <%= result %>
-    </div>
-  <% } %>
-</body>
-</html>
-<!DOCTYPE html>
-<html lang="en">
-  <% include partials/head %>
+  <%- include('partials/head') %>
   <body>
-    <% include partials/navbar %>
+    <%- include('partials/navbar') %>
 
     <main>
-      <h2>AI Health Scanner</h2>
-      <p>Upload your health data for AI-powered analysis.</p>
-      <a href="/">← Back to Home</a>
+      <h2>🩺 AI Health Scanner</h2>
+      <form action="/scan" method="POST">
+        <p>Describe your symptoms (e.g., chest pain, cough, fatigue):</p>
+        <textarea name="symptoms" placeholder="Enter your health condition here..." required style="width: 70%; height: 120px; font-size: 1.1rem; padding: 10px; border-radius: 10px; border: 1px solid #ccc; margin-bottom: 20px;"></textarea><br>
+        <button type="submit" style="font-size: 1rem; padding: 10px 20px; background: goldenrod; color: white; border: none; border-radius: 10px; cursor: pointer;">Analyze Now</button>
+      </form>
+
+      <% if (typeof result !== 'undefined') { %>
+        <div class="result" style="margin-top: 30px; font-size: 1.2rem; color: #333; background: #fff5e1; padding: 20px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+          <strong>Your Symptoms:</strong> <%= symptoms %><br><br>
+          <strong>AI Suggestion:</strong><br>
+          <%= result %>
+        </div>
+      <% } %>
     </main>
 
-    <% include partials/footer %>
+    <%- include('partials/footer') %>
   </body>
 </html>

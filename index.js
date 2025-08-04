@@ -7,6 +7,9 @@ const PORT = 5000;
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 
+// Parse form data
+app.use(express.urlencoded({ extended: true }));
+
 // Serve static files from /public
 app.use(express.static(path.join(__dirname, 'public')));
 
@@ -25,6 +28,12 @@ app.get('/health', (req, res) => {
 
 app.get('/scan', (req, res) => {
   res.render('scan');
+});
+
+app.post('/scan', (req, res) => {
+  const symptoms = req.body.symptoms;
+  const result = `Based on your symptoms: "${symptoms}", we recommend consulting with a healthcare professional. This is a demo response.`;
+  res.render('scan', { symptoms, result });
 });
 
 // Start server
