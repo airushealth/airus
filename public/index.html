@@ -1,11 +1,103 @@
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html><html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <title>AiRus - Home</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AiRus - Your AI Health Companion</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Roboto', sans-serif;
+    }
+    body {
+      background: linear-gradient(135deg, #0f0f0f, #1a1a1a);
+      color: #ffd700;
+      min-height: 100vh;
+      padding: 30px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      margin-bottom: 10px;
+      color: #ffeb3b;
+      text-shadow: 0 0 10px gold;
+    }
+    p.quote {
+      font-style: italic;
+      color: #ccc;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+    .category {
+      margin-top: 30px;
+      width: 100%;
+      max-width: 400px;
+    }
+    .category h2 {
+      font-size: 1.5rem;
+      border-bottom: 1px solid #ffd700;
+      padding-bottom: 5px;
+      margin-bottom: 10px;
+      text-shadow: 0 0 5px #fbc02d;
+    }
+    .feature-button {
+      display: block;
+      width: 100%;
+      background: #222;
+      color: #ffd700;
+      border: 2px solid #fdd835;
+      padding: 15px;
+      border-radius: 10px;
+      margin: 10px 0;
+      font-size: 1rem;
+      font-weight: bold;
+      text-align: left;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(255, 215, 0, 0.2);
+    }
+    .feature-button:hover {
+      background: #333;
+      transform: scale(1.03);
+      box-shadow: 0 0 15px gold;
+    }
+  </style>
 </head>
 <body>
-  <h1>Welcome to AiRus</h1>
-  <a href="/scan">Get Health Scan ➜</a>
+  <h1>👑 Welcome to AiRus</h1>
+  <p class="quote">“Empowering Your Health with Intelligence.”</p>  <div class="category">
+    <h2>🧠 AI Diagnosis & Scan</h2>
+    <button class="feature-button">🔍 Symptom Checker</button>
+    <button class="feature-button">🧬 AI Body Scan</button>
+    <button class="feature-button">🎤 Voice-based Scan</button>
+    <button class="feature-button">📸 Face-based Health Read</button>
+    <button class="feature-button">📂 History & Reports</button>
+  </div>  <div class="category">
+    <h2>🧘 Wellness & Lifestyle</h2>
+    <button class="feature-button">🍽️ AI Diet Planner</button>
+    <button class="feature-button">🏋️ Fitness Coach</button>
+    <button class="feature-button">🧘 Mental Wellness Hub</button>
+    <button class="feature-button">💧 Water Tracker</button>
+    <button class="feature-button">🛌 Sleep Analyzer</button>
+  </div>  <div class="category">
+    <h2>🛡️ Health Management</h2>
+    <button class="feature-button">💊 Medication Reminder</button>
+    <button class="feature-button">📈 Diabetes & BP Advisor</button>
+    <button class="feature-button">❤️ Heart Health Tracker</button>
+    <button class="feature-button">🧠 Stress Monitor</button>
+    <button class="feature-button">🩸 Oxygen/BMI/ECG Scan</button>
+  </div>  <div class="category">
+    <h2>🚨 Emergency & Support</h2>
+    <button class="feature-button">🚑 Emergency Alert System</button>
+    <button class="feature-button">🩺 Connect with Doctors</button>
+    <button class="feature-button">📦 Health Kit Suggestions</button>
+    <button class="feature-button">🧾 User Data & Privacy</button>
+    <button class="feature-button">🔐 Login / Signup</button>
+  </div>
 </body>
 </html>

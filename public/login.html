@@ -1,0 +1,117 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AiRus Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }body {
+  background: linear-gradient(to right, #fff7e6, #ffecd2);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.container {
+  background: white;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 400px;
+}
+
+.container h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background-color: #ff914d;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background-color: #ff7233;
+}
+
+.toggle {
+  text-align: center;
+  margin-top: 10px;
+  color: #777;
+  cursor: pointer;
+}
+
+.social-buttons button {
+  margin-top: 10px;
+  background-color: #f1f1f1;
+  color: #000;
+  border: 1px solid #ccc;
+}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2 id="formTitle">Login to AiRus</h2>
+    <div class="form-group">
+      <input type="text" id="email" placeholder="Email or Phone Number">
+    </div>
+    <div class="form-group">
+      <input type="password" id="password" placeholder="Password">
+    </div>
+    <button onclick="handleLogin()">Login</button><div class="social-buttons">
+  <button onclick="socialLogin('google')">Login with Google</button>
+  <button onclick="socialLogin('facebook')">Login with Facebook</button>
+</div>
+
+<div class="toggle" onclick="toggleForm()">Don't have an account? Sign Up</div>
+
+  </div>  <script>
+    let isLogin = true;
+
+    function toggleForm() {
+      isLogin = !isLogin;
+      document.getElementById('formTitle').innerText = isLogin ? 'Login to AiRus' : 'Sign Up for AiRus';
+      document.querySelector('button').innerText = isLogin ? 'Login' : 'Sign Up';
+      document.querySelector('.toggle').innerText = isLogin ? "Don't have an account? Sign Up" : 'Already have an account? Login';
+    }
+
+    function handleLogin() {
+      // Placeholder: simulate login then redirect to index.html
+      window.location.href = 'index.html';
+    }
+
+    function socialLogin(type) {
+      alert(`Redirecting to ${type} login...`);
+      // Placeholder: Redirect or authenticate
+      window.location.href = 'index.html';
+    }
+  </script></body>
+</html>

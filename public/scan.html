@@ -1,12 +1,29 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Scan - AiRus</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Health Scan – AiRus</title>
+  <link rel="stylesheet" href="style.css"/>
 </head>
 <body>
-  <h1>Scan Page</h1>
-  <p>This is the scan feature of AiRus.</p>
-  <a href="/">← Back to Home</a>
+  <header>
+    <h1 class="glow">AiRus Health Scan</h1>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/about">About</a>
+      <a href="/scan">Health AI</a>
+    </nav>
+  </header>
+
+  <main class="scan-container">
+    <h2>Describe Your Symptoms</h2>
+    <textarea placeholder="e.g., headache, nausea, fatigue..." rows="5"></textarea>
+    <button class="btn">Analyze Now</button>
+  </main>
+
+  <footer>
+    <p>Need help? Contact Surya | © 2025 AiRus</p>
+  </footer>
 </body>
 </html>

@@ -1,42 +1,56 @@
 const express = require('express');
+const bodyParser = require('body-parser');
 const path = require('path');
+
 const app = express();
-const PORT = 5000;
+const PORT = process.env.PORT || 5000;
 
-// Set EJS as template engine
-app.set('view engine', 'ejs');
-app.set('views', path.join(__dirname, 'views'));
-
-// Parse form data
-app.use(express.urlencoded({ extended: true }));
-
-// Serve static files from /public
+// Middleware
+app.use(bodyParser.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname, 'public')));
 
 // Routes
 app.get('/', (req, res) => {
-  res.render('index');
-});
-
-app.get('/about', (req, res) => {
-  res.render('about');
-});
-
-app.get('/health', (req, res) => {
-  res.render('health');
+  res.sendFile(path.join(__dirname, 'public/index.html'));
 });
 
 app.get('/scan', (req, res) => {
-  res.render('scan');
+  res.sendFile(path.join(__dirname, 'public/scan.html'));
 });
 
 app.post('/scan', (req, res) => {
-  const symptoms = req.body.symptoms;
-  const result = `Based on your symptoms: "${symptoms}", we recommend consulting with a healthcare professional. This is a demo response.`;
-  res.render('scan', { symptoms, result });
+  const { symptoms } = req.body;
+  let diagnosis;
+
+  // 🔥 Simulated AI Logic
+  if (!symptoms) {
+    diagnosis = "No symptoms provided.";
+  } else if (symptoms.toLowerCase().includes('fever')) {
+    diagnosis = "Possibly viral infection. Drink fluids and monitor temperature.";
+  } else if (symptoms.toLowerCase().includes('cough')) {
+    diagnosis = "Persistent cough detected. Could be respiratory issue.";
+  } else {
+    diagnosis = "Please provide more detailed symptoms for better analysis.";
+  }
+
+  const resultPage = `
+    <html>
+    <head>
+      <title>Scan Result</title>
+      <link rel="stylesheet" href="/style.css">
+    </head>
+    <body>
+      <h1>AI Diagnosis Result</h1>
+      <p><strong>Your Input:</strong> ${symptoms}</p>
+      <p><strong>Our Analysis:</strong> ${diagnosis}</p>
+      <br>
+      <a href="/scan">Back</a>
+    </body>
+    </html>
+  `;
+  res.send(resultPage);
 });
 
-// Start server
 app.listen(PORT, () => {
-  console.log(`AiRus is running at http://localhost:${PORT}`);
+  console.log(`AiRus running at http://localhost:${PORT}`);
 });
