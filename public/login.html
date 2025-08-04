@@ -1,117 +1,467 @@
-<!DOCTYPE html><html lang="en">
+
+<!DOCTYPE html>
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AiRus Login</title>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <title>AiRus - Login & Sign Up</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
   <style>
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
       font-family: 'Poppins', sans-serif;
-    }body {
-  background: linear-gradient(to right, #fff7e6, #ffecd2);
-  height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
+    }
 
-.container {
-  background: white;
-  padding: 40px;
-  border-radius: 20px;
-  box-shadow: 0 0 30px rgba(0, 0, 0, 0.1);
-  width: 100%;
-  max-width: 400px;
-}
+    body {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
 
-.container h2 {
-  text-align: center;
-  margin-bottom: 20px;
-  color: #333;
-}
+    .container {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 450px;
+      animation: slideUp 0.6s ease-out;
+    }
 
-.form-group {
-  margin-bottom: 20px;
-}
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
 
-input {
-  width: 100%;
-  padding: 12px;
-  border-radius: 10px;
-  border: 1px solid #ccc;
-  font-size: 16px;
-}
+    .logo {
+      text-align: center;
+      margin-bottom: 30px;
+    }
 
-button {
-  width: 100%;
-  padding: 12px;
-  border: none;
-  border-radius: 10px;
-  background-color: #ff914d;
-  color: white;
-  font-size: 16px;
-  cursor: pointer;
-  transition: 0.3s;
-}
+    .logo h1 {
+      color: #667eea;
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
 
-button:hover {
-  background-color: #ff7233;
-}
+    .logo p {
+      color: #666;
+      font-size: 0.9rem;
+      font-weight: 300;
+    }
 
-.toggle {
-  text-align: center;
-  margin-top: 10px;
-  color: #777;
-  cursor: pointer;
-}
+    .form-title {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #333;
+      font-size: 1.8rem;
+      font-weight: 600;
+    }
 
-.social-buttons button {
-  margin-top: 10px;
-  background-color: #f1f1f1;
-  color: #000;
-  border: 1px solid #ccc;
-}
+    .social-login {
+      margin-bottom: 30px;
+    }
 
+    .social-btn {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .google-btn {
+      background: #4285f4;
+      color: white;
+    }
+
+    .google-btn:hover {
+      background: #357ae8;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(66, 133, 244, 0.3);
+    }
+
+    .facebook-btn {
+      background: #1877f2;
+      color: white;
+    }
+
+    .facebook-btn:hover {
+      background: #166fe5;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(24, 119, 242, 0.3);
+    }
+
+    .divider {
+      text-align: center;
+      margin: 25px 0;
+      position: relative;
+      color: #999;
+      font-size: 0.9rem;
+    }
+
+    .divider::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: #e0e0e0;
+    }
+
+    .divider span {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 0 20px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .form-group i {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #999;
+      font-size: 1.1rem;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 15px 15px 15px 45px;
+      border: 2px solid #e0e0e0;
+      border-radius: 12px;
+      font-size: 16px;
+      transition: all 0.3s ease;
+      background: #f8f9fa;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: #667eea;
+      background: white;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    .toggle-password {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      color: #999;
+      font-size: 1.1rem;
+    }
+
+    .main-btn {
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-bottom: 20px;
+    }
+
+    .main-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+    }
+
+    .toggle-form {
+      text-align: center;
+      color: #666;
+      font-size: 0.9rem;
+    }
+
+    .toggle-form a {
+      color: #667eea;
+      text-decoration: none;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .toggle-form a:hover {
+      text-decoration: underline;
+    }
+
+    .mobile-input-group {
+      display: flex;
+      gap: 10px;
+    }
+
+    .country-code {
+      width: 80px;
+      padding: 15px 10px;
+      border: 2px solid #e0e0e0;
+      border-radius: 12px;
+      font-size: 16px;
+      background: #f8f9fa;
+      text-align: center;
+    }
+
+    .mobile-input {
+      flex: 1;
+      padding: 15px;
+      border: 2px solid #e0e0e0;
+      border-radius: 12px;
+      font-size: 16px;
+      background: #f8f9fa;
+      transition: all 0.3s ease;
+    }
+
+    .mobile-input:focus, .country-code:focus {
+      outline: none;
+      border-color: #667eea;
+      background: white;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    .signup-fields {
+      display: none;
+    }
+
+    .signup-fields.active {
+      display: block;
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 30px 20px;
+      }
+      
+      .logo h1 {
+        font-size: 2rem;
+      }
+    }
   </style>
 </head>
 <body>
   <div class="container">
-    <h2 id="formTitle">Login to AiRus</h2>
-    <div class="form-group">
-      <input type="text" id="email" placeholder="Email or Phone Number">
+    <div class="logo">
+      <h1>👑 AiRus</h1>
+      <p>Your AI Health Companion</p>
     </div>
-    <div class="form-group">
-      <input type="password" id="password" placeholder="Password">
+
+    <h2 class="form-title" id="formTitle">Welcome Back</h2>
+
+    <!-- Social Login Buttons -->
+    <div class="social-login">
+      <button class="social-btn google-btn" onclick="socialLogin('google')">
+        <i class="fab fa-google"></i>
+        <span>Continue with Google</span>
+      </button>
+      
+      <button class="social-btn facebook-btn" onclick="socialLogin('facebook')">
+        <i class="fab fa-facebook-f"></i>
+        <span>Continue with Facebook</span>
+      </button>
     </div>
-    <button onclick="handleLogin()">Login</button><div class="social-buttons">
-  <button onclick="socialLogin('google')">Login with Google</button>
-  <button onclick="socialLogin('facebook')">Login with Facebook</button>
-</div>
 
-<div class="toggle" onclick="toggleForm()">Don't have an account? Sign Up</div>
+    <div class="divider">
+      <span>or continue with</span>
+    </div>
 
-  </div>  <script>
+    <!-- Email/Mobile Form -->
+    <form id="authForm">
+      <!-- Name field (only for signup) -->
+      <div class="form-group signup-fields" id="nameGroup">
+        <i class="fas fa-user"></i>
+        <input type="text" class="form-input" id="fullName" placeholder="Full Name">
+      </div>
+
+      <!-- Email field -->
+      <div class="form-group">
+        <i class="fas fa-envelope"></i>
+        <input type="email" class="form-input" id="email" placeholder="Email Address">
+      </div>
+
+      <!-- Mobile Number field (only for signup) -->
+      <div class="form-group signup-fields" id="mobileGroup">
+        <div class="mobile-input-group">
+          <select class="country-code" id="countryCode">
+            <option value="+91">+91</option>
+            <option value="+1">+1</option>
+            <option value="+44">+44</option>
+            <option value="+86">+86</option>
+            <option value="+81">+81</option>
+          </select>
+          <input type="tel" class="mobile-input" id="mobile" placeholder="Mobile Number">
+        </div>
+      </div>
+
+      <!-- Password field -->
+      <div class="form-group">
+        <i class="fas fa-lock"></i>
+        <input type="password" class="form-input" id="password" placeholder="Password">
+        <i class="fas fa-eye toggle-password" onclick="togglePassword()"></i>
+      </div>
+
+      <!-- Confirm Password (only for signup) -->
+      <div class="form-group signup-fields" id="confirmPasswordGroup">
+        <i class="fas fa-lock"></i>
+        <input type="password" class="form-input" id="confirmPassword" placeholder="Confirm Password">
+        <i class="fas fa-eye toggle-password" onclick="toggleConfirmPassword()"></i>
+      </div>
+
+      <button type="submit" class="main-btn" id="submitBtn">Sign In</button>
+    </form>
+
+    <div class="toggle-form">
+      <span id="toggleText">Don't have an account?</span>
+      <a onclick="toggleForm()" id="toggleLink">Create Account</a>
+    </div>
+  </div>
+
+  <script>
     let isLogin = true;
 
     function toggleForm() {
       isLogin = !isLogin;
-      document.getElementById('formTitle').innerText = isLogin ? 'Login to AiRus' : 'Sign Up for AiRus';
-      document.querySelector('button').innerText = isLogin ? 'Login' : 'Sign Up';
-      document.querySelector('.toggle').innerText = isLogin ? "Don't have an account? Sign Up" : 'Already have an account? Login';
+      const signupFields = document.querySelectorAll('.signup-fields');
+      
+      if (isLogin) {
+        // Switch to Login
+        document.getElementById('formTitle').innerText = 'Welcome Back';
+        document.getElementById('submitBtn').innerText = 'Sign In';
+        document.getElementById('toggleText').innerText = "Don't have an account?";
+        document.getElementById('toggleLink').innerText = 'Create Account';
+        signupFields.forEach(field => field.classList.remove('active'));
+      } else {
+        // Switch to Signup
+        document.getElementById('formTitle').innerText = 'Create Account';
+        document.getElementById('submitBtn').innerText = 'Create Account';
+        document.getElementById('toggleText').innerText = 'Already have an account?';
+        document.getElementById('toggleLink').innerText = 'Sign In';
+        signupFields.forEach(field => field.classList.add('active'));
+      }
     }
 
-    function handleLogin() {
-      // Placeholder: simulate login then redirect to index.html
-      window.location.href = 'index.html';
+    function togglePassword() {
+      const passwordInput = document.getElementById('password');
+      const toggleIcon = document.querySelector('#password + .toggle-password');
+      
+      if (passwordInput.type === 'password') {
+        passwordInput.type = 'text';
+        toggleIcon.classList.remove('fa-eye');
+        toggleIcon.classList.add('fa-eye-slash');
+      } else {
+        passwordInput.type = 'password';
+        toggleIcon.classList.remove('fa-eye-slash');
+        toggleIcon.classList.add('fa-eye');
+      }
     }
 
-    function socialLogin(type) {
-      alert(`Redirecting to ${type} login...`);
-      // Placeholder: Redirect or authenticate
-      window.location.href = 'index.html';
+    function toggleConfirmPassword() {
+      const confirmPasswordInput = document.getElementById('confirmPassword');
+      const toggleIcon = document.querySelector('#confirmPassword + .toggle-password');
+      
+      if (confirmPasswordInput.type === 'password') {
+        confirmPasswordInput.type = 'text';
+        toggleIcon.classList.remove('fa-eye');
+        toggleIcon.classList.add('fa-eye-slash');
+      } else {
+        confirmPasswordInput.type = 'password';
+        toggleIcon.classList.remove('fa-eye-slash');
+        toggleIcon.classList.add('fa-eye');
+      }
     }
-  </script></body>
+
+    function socialLogin(provider) {
+      // Show loading state
+      const button = event.target.closest('.social-btn');
+      const originalText = button.innerHTML;
+      button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Connecting...';
+      button.disabled = true;
+      
+      // Simulate API call
+      setTimeout(() => {
+        alert(`Redirecting to ${provider.charAt(0).toUpperCase() + provider.slice(1)} authentication...`);
+        // Redirect to main page after successful login
+        window.location.href = 'index.html';
+      }, 1500);
+    }
+
+    document.getElementById('authForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+      const mobile = document.getElementById('mobile')?.value;
+      const fullName = document.getElementById('fullName')?.value;
+      const confirmPassword = document.getElementById('confirmPassword')?.value;
+      
+      // Basic validation
+      if (!email || !password) {
+        alert('Please fill in all required fields');
+        return;
+      }
+      
+      if (!isLogin) {
+        if (!fullName || !mobile) {
+          alert('Please fill in all required fields');
+          return;
+        }
+        if (password !== confirmPassword) {
+          alert('Passwords do not match');
+          return;
+        }
+      }
+      
+      // Show loading state
+      const submitBtn = document.getElementById('submitBtn');
+      const originalText = submitBtn.innerText;
+      submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+      submitBtn.disabled = true;
+      
+      // Simulate API call
+      setTimeout(() => {
+        alert(isLogin ? 'Login successful!' : 'Account created successfully!');
+        window.location.href = 'index.html';
+      }, 1500);
+    });
+
+    // Add smooth animations on input focus
+    document.querySelectorAll('.form-input').forEach(input => {
+      input.addEventListener('focus', function() {
+        this.parentElement.style.transform = 'scale(1.02)';
+      });
+      
+      input.addEventListener('blur', function() {
+        this.parentElement.style.transform = 'scale(1)';
+      });
+    });
+  </script>
+</body>
 </html>
