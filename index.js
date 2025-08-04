@@ -1,19 +1,30 @@
 const express = require('express');
 const path = require('path');
 const app = express();
-const PORT = 3000;
+const PORT = 5000;
+
+// Set EJS as template engine
+app.set('view engine', 'ejs');
+app.set('views', path.join(__dirname, 'views'));
 
 // Serve static files from /public
 app.use(express.static(path.join(__dirname, 'public')));
 
-// Route for "/"
+// Routes
 app.get('/', (req, res) => {
-  res.sendFile(path.join(__dirname, 'public/index.html'));
+  res.render('index');
 });
 
-// Route for "/scan"
+app.get('/about', (req, res) => {
+  res.render('about');
+});
+
+app.get('/health', (req, res) => {
+  res.render('health');
+});
+
 app.get('/scan', (req, res) => {
-  res.sendFile(path.join(__dirname, 'public/scan.html'));
+  res.render('scan');
 });
 
 // Start server
