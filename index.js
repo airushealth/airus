@@ -9,20 +9,17 @@ const PORT = process.env.PORT || 5000;
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname, 'public')));
 
-// Authentication middleware
-function checkAuth(req, res, next) {
-  // Since we're using client-side storage, we'll redirect to login
-  // In a real app, you'd check JWT tokens or session cookies here
-  res.redirect('/');
-}
-
 // Routes
 app.get('/', (req, res) => {
-  res.sendFile(path.join(__dirname, 'public/login.html'));
+  res.sendFile(path.join(__dirname, 'public/index.html'));
 });
 
-app.get('/dashboard', checkAuth, (req, res) => {
+app.get('/dashboard', (req, res) => {
   res.sendFile(path.join(__dirname, 'public/index.html'));
+});
+
+app.get('/login', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public/login.html'));
 });
 
 app.get('/logout', (req, res) => {
