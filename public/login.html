@@ -409,7 +409,7 @@
       setTimeout(() => {
         alert(`Redirecting to ${provider.charAt(0).toUpperCase() + provider.slice(1)} authentication...`);
         // Redirect to main page after successful login
-        window.location.href = 'index.html';
+        window.location.href = 'dashboard';
       }, 1500);
     }
 
@@ -448,7 +448,7 @@
       // Simulate API call
       setTimeout(() => {
         alert(isLogin ? 'Login successful!' : 'Account created successfully!');
-        window.location.href = 'index.html';
+        window.location.href = 'dashboard';
       }, 1500);
     });
 
