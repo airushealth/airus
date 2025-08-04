@@ -11,9 +11,9 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 // Authentication middleware
 function checkAuth(req, res, next) {
-  // In a production app, you'd check JWT tokens or session cookies
-  // For demo purposes, we'll assume authentication is handled client-side
-  next();
+  // Since we're using client-side storage, we'll redirect to login
+  // In a real app, you'd check JWT tokens or session cookies here
+  res.redirect('/');
 }
 
 // Routes

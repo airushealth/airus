@@ -656,8 +656,8 @@
     window.addEventListener('load', function() {
       const currentUser = JSON.parse(localStorage.getItem('airus_current_user') || 'null');
       if (!currentUser || !currentUser.loggedIn) {
-        alert('Please login to access the dashboard');
-        window.location.href = '/';
+        // Redirect to login without showing popup
+        window.location.replace('/');
         return;
       }
       

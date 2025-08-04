@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -260,7 +259,7 @@
       .container {
         padding: 30px 20px;
       }
-      
+
       .logo h1 {
         font-size: 2rem;
       }
@@ -282,7 +281,7 @@
         <i class="fab fa-google"></i>
         <span>Continue with Google</span>
       </button>
-      
+
       <button class="social-btn facebook-btn" onclick="socialLogin('facebook')">
         <i class="fab fa-facebook-f"></i>
         <span>Continue with Facebook</span>
@@ -350,7 +349,7 @@
     function toggleForm() {
       isLogin = !isLogin;
       const signupFields = document.querySelectorAll('.signup-fields');
-      
+
       if (isLogin) {
         // Switch to Login
         document.getElementById('formTitle').innerText = 'Welcome Back';
@@ -371,7 +370,7 @@
     function togglePassword() {
       const passwordInput = document.getElementById('password');
       const toggleIcon = document.querySelector('#password + .toggle-password');
-      
+
       if (passwordInput.type === 'password') {
         passwordInput.type = 'text';
         toggleIcon.classList.remove('fa-eye');
@@ -386,7 +385,7 @@
     function toggleConfirmPassword() {
       const confirmPasswordInput = document.getElementById('confirmPassword');
       const toggleIcon = document.querySelector('#confirmPassword + .toggle-password');
-      
+
       if (confirmPasswordInput.type === 'password') {
         confirmPasswordInput.type = 'text';
         toggleIcon.classList.remove('fa-eye');
@@ -404,7 +403,7 @@
       const originalText = button.innerHTML;
       button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Connecting...';
       button.disabled = true;
-      
+
       // Simulate secure social login
       setTimeout(() => {
         // Simulate successful social authentication
@@ -416,7 +415,7 @@
           loggedIn: true,
           loginTime: new Date().toISOString()
         };
-        
+
         localStorage.setItem('airus_current_user', JSON.stringify(socialUser));
         alert(`Successfully authenticated with ${provider.charAt(0).toUpperCase() + provider.slice(1)}!`);
         window.location.href = '/dashboard';
@@ -462,7 +461,7 @@
       };
       users.push(hashedData);
       localStorage.setItem('airus_users', JSON.stringify(users));
-      
+
       // Set current session
       localStorage.setItem('airus_current_user', JSON.stringify({
         id: hashedData.id,
@@ -477,7 +476,7 @@
       const users = JSON.parse(localStorage.getItem('airus_users') || '[]');
       const hashedPassword = hashPassword(password);
       const user = users.find(u => u.email === email && u.password === hashedPassword);
-      
+
       if (user) {
         // Set current session
         localStorage.setItem('airus_current_user', JSON.stringify({
@@ -494,14 +493,14 @@
 
     document.getElementById('authForm').addEventListener('submit', function(e) {
       e.preventDefault();
-      
+
       const email = document.getElementById('email').value.trim();
       const password = document.getElementById('password').value;
       const mobile = document.getElementById('mobile')?.value?.trim();
       const fullName = document.getElementById('fullName')?.value?.trim();
       const confirmPassword = document.getElementById('confirmPassword')?.value;
       const countryCode = document.getElementById('countryCode')?.value;
-      
+
       // Enhanced validation
       if (!email || !password) {
         alert('Please fill in all required fields');
@@ -517,18 +516,18 @@
         alert('Password must be at least 8 characters with uppercase, lowercase, and number');
         return;
       }
-      
+
       if (!isLogin) {
         if (!fullName || !mobile) {
           alert('Please fill in all required fields');
           return;
         }
-        
+
         if (!validateMobile(mobile)) {
           alert('Please enter a valid 10-digit mobile number');
           return;
         }
-        
+
         if (password !== confirmPassword) {
           alert('Passwords do not match');
           return;
@@ -541,13 +540,13 @@
           return;
         }
       }
-      
+
       // Show loading state
       const submitBtn = document.getElementById('submitBtn');
       const originalText = submitBtn.innerText;
       submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
       submitBtn.disabled = true;
-      
+
       // Process authentication
       setTimeout(() => {
         if (isLogin) {
@@ -578,10 +577,20 @@
       input.addEventListener('focus', function() {
         this.parentElement.style.transform = 'scale(1.02)';
       });
-      
+
       input.addEventListener('blur', function() {
         this.parentElement.style.transform = 'scale(1)';
       });
+    });
+
+    // Check if user is already logged in and redirect to dashboard
+    window.addEventListener('load', function() {
+      const currentUser = JSON.parse(localStorage.getItem('airus_current_user') || 'null');
+      if (currentUser && currentUser.loggedIn) {
+        // User is already logged in, redirect to dashboard
+        window.location.href = '/dashboard';
+        return;
+      }
     });
   </script>
 </body>
