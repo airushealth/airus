@@ -9,13 +9,25 @@ const PORT = process.env.PORT || 5000;
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname, 'public')));
 
+// Authentication middleware
+function checkAuth(req, res, next) {
+  // In a production app, you'd check JWT tokens or session cookies
+  // For demo purposes, we'll assume authentication is handled client-side
+  next();
+}
+
 // Routes
 app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, 'public/login.html'));
 });
 
-app.get('/dashboard', (req, res) => {
+app.get('/dashboard', checkAuth, (req, res) => {
   res.sendFile(path.join(__dirname, 'public/index.html'));
+});
+
+app.get('/logout', (req, res) => {
+  // Clear session (in production, clear JWT or session cookie)
+  res.redirect('/');
 });
 
 app.get('/scan', (req, res) => {

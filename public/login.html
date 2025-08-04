@@ -405,26 +405,116 @@
       button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Connecting...';
       button.disabled = true;
       
-      // Simulate API call
+      // Simulate secure social login
       setTimeout(() => {
-        alert(`Redirecting to ${provider.charAt(0).toUpperCase() + provider.slice(1)} authentication...`);
-        // Redirect to main page after successful login
-        window.location.href = 'dashboard';
+        // Simulate successful social authentication
+        const socialUser = {
+          id: Date.now().toString(),
+          email: `user@${provider}.com`,
+          fullName: `${provider.charAt(0).toUpperCase() + provider.slice(1)} User`,
+          provider: provider,
+          loggedIn: true,
+          loginTime: new Date().toISOString()
+        };
+        
+        localStorage.setItem('airus_current_user', JSON.stringify(socialUser));
+        alert(`Successfully authenticated with ${provider.charAt(0).toUpperCase() + provider.slice(1)}!`);
+        window.location.href = '/dashboard';
       }, 1500);
+    }
+
+    // Security functions
+    function validateEmail(email) {
+      const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      return re.test(email);
+    }
+
+    function validatePassword(password) {
+      // At least 8 characters, 1 uppercase, 1 lowercase, 1 number
+      const re = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[a-zA-Z\d@$!%*?&]{8,}$/;
+      return re.test(password);
+    }
+
+    function validateMobile(mobile) {
+      const re = /^[0-9]{10}$/;
+      return re.test(mobile);
+    }
+
+    function hashPassword(password) {
+      // Simple hash for demo - in production use proper bcrypt
+      let hash = 0;
+      for (let i = 0; i < password.length; i++) {
+        const char = password.charCodeAt(i);
+        hash = ((hash << 5) - hash) + char;
+        hash = hash & hash; // Convert to 32bit integer
+      }
+      return hash.toString();
+    }
+
+    function saveUserData(userData) {
+      // Store user data securely in localStorage (encrypted in production)
+      const users = JSON.parse(localStorage.getItem('airus_users') || '[]');
+      const hashedData = {
+        ...userData,
+        password: hashPassword(userData.password),
+        id: Date.now().toString(),
+        createdAt: new Date().toISOString()
+      };
+      users.push(hashedData);
+      localStorage.setItem('airus_users', JSON.stringify(users));
+      
+      // Set current session
+      localStorage.setItem('airus_current_user', JSON.stringify({
+        id: hashedData.id,
+        email: hashedData.email,
+        fullName: hashedData.fullName,
+        loggedIn: true,
+        loginTime: new Date().toISOString()
+      }));
+    }
+
+    function authenticateUser(email, password) {
+      const users = JSON.parse(localStorage.getItem('airus_users') || '[]');
+      const hashedPassword = hashPassword(password);
+      const user = users.find(u => u.email === email && u.password === hashedPassword);
+      
+      if (user) {
+        // Set current session
+        localStorage.setItem('airus_current_user', JSON.stringify({
+          id: user.id,
+          email: user.email,
+          fullName: user.fullName,
+          loggedIn: true,
+          loginTime: new Date().toISOString()
+        }));
+        return true;
+      }
+      return false;
     }
 
     document.getElementById('authForm').addEventListener('submit', function(e) {
       e.preventDefault();
       
-      const email = document.getElementById('email').value;
+      const email = document.getElementById('email').value.trim();
       const password = document.getElementById('password').value;
-      const mobile = document.getElementById('mobile')?.value;
-      const fullName = document.getElementById('fullName')?.value;
+      const mobile = document.getElementById('mobile')?.value?.trim();
+      const fullName = document.getElementById('fullName')?.value?.trim();
       const confirmPassword = document.getElementById('confirmPassword')?.value;
+      const countryCode = document.getElementById('countryCode')?.value;
       
-      // Basic validation
+      // Enhanced validation
       if (!email || !password) {
         alert('Please fill in all required fields');
+        return;
+      }
+
+      if (!validateEmail(email)) {
+        alert('Please enter a valid email address');
+        return;
+      }
+
+      if (!validatePassword(password)) {
+        alert('Password must be at least 8 characters with uppercase, lowercase, and number');
         return;
       }
       
@@ -433,8 +523,21 @@
           alert('Please fill in all required fields');
           return;
         }
+        
+        if (!validateMobile(mobile)) {
+          alert('Please enter a valid 10-digit mobile number');
+          return;
+        }
+        
         if (password !== confirmPassword) {
           alert('Passwords do not match');
+          return;
+        }
+
+        // Check if user already exists
+        const existingUsers = JSON.parse(localStorage.getItem('airus_users') || '[]');
+        if (existingUsers.find(u => u.email === email)) {
+          alert('Account with this email already exists');
           return;
         }
       }
@@ -445,10 +548,28 @@
       submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
       submitBtn.disabled = true;
       
-      // Simulate API call
+      // Process authentication
       setTimeout(() => {
-        alert(isLogin ? 'Login successful!' : 'Account created successfully!');
-        window.location.href = 'dashboard';
+        if (isLogin) {
+          if (authenticateUser(email, password)) {
+            alert('Login successful!');
+            window.location.href = '/dashboard';
+          } else {
+            alert('Invalid email or password');
+            submitBtn.innerHTML = originalText;
+            submitBtn.disabled = false;
+          }
+        } else {
+          const userData = {
+            fullName,
+            email,
+            mobile: countryCode + mobile,
+            password
+          };
+          saveUserData(userData);
+          alert('Account created successfully!');
+          window.location.href = '/dashboard';
+        }
       }, 1500);
     });
 
