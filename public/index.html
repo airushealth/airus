@@ -676,21 +676,21 @@
               <p>Advanced AI analyzes your symptoms instantly</p>
             </div>
           </div>
-          <div class="feature-item" onclick="navigateToFeature('Full Body Scan', '#')">
+          <div class="feature-item" onclick="navigateToFeature('Full Body Scan', 'body-scan')">
             <div class="feature-icon">🧬</div>
             <div class="feature-content">
               <h4>Full Body Scan</h4>
               <p>Complete health assessment in minutes</p>
             </div>
           </div>
-          <div class="feature-item" onclick="navigateToFeature('Voice Analysis', '#')">
+          <div class="feature-item" onclick="navigateToFeature('Voice Analysis', 'voice-analysis')">
             <div class="feature-icon">🎤</div>
             <div class="feature-content">
               <h4>Voice Analysis</h4>
               <p>Health insights through voice patterns</p>
             </div>
           </div>
-          <div class="feature-item" onclick="navigateToFeature('Face Health Read', '#')">
+          <div class="feature-item" onclick="navigateToFeature('Face Health Read', 'face-scan')">
             <div class="feature-icon">📸</div>
             <div class="feature-content">
               <h4>Face Health Read</h4>
@@ -743,14 +743,14 @@
           <h3 class="category-title">Health Management</h3>
         </div>
         <div class="feature-list">
-          <div class="feature-item" onclick="navigateToFeature('Medication Reminder', '#')">
+          <div class="feature-item" onclick="navigateToFeature('Medication Reminder', 'medication-reminder')">
             <div class="feature-icon">💊</div>
             <div class="feature-content">
               <h4>Medication Reminder</h4>
               <p>Never miss your medications again</p>
             </div>
           </div>
-          <div class="feature-item" onclick="navigateToFeature('Diabetes & BP Advisor', '#')">
+          <div class="feature-item" onclick="navigateToFeature('Diabetes & BP Advisor', 'diabetes-bp')">
             <div class="feature-icon">📈</div>
             <div class="feature-content">
               <h4>Diabetes & BP Advisor</h4>
@@ -987,7 +987,7 @@
       // Save current navigation state
       localStorage.setItem('airus_last_feature', featureName);
       
-      if (url.startsWith('#')) {
+      if (url && url.startsWith('#') && url.length > 1) {
         // Scroll to section
         const target = document.querySelector(url);
         if (target) {
@@ -997,12 +997,51 @@
       }
       
       // Navigate to different pages
-      if (url && url !== '#') {
+      if (url && url !== '#' && !url.startsWith('#')) {
         window.location.href = url;
       } else {
-        // For demo features, show modal or alert
-        showFeatureModal(featureName);
+        // Handle specific features
+        switch(url) {
+          case 'body-scan':
+            showBodyScanDemo();
+            break;
+          case 'voice-analysis':
+            showVoiceAnalysisDemo();
+            break;
+          case 'face-scan':
+            showFaceScanDemo();
+            break;
+          case 'medication-reminder':
+            showMedicationReminderDemo();
+            break;
+          case 'diabetes-bp':
+            showDiabetesBPDemo();
+            break;
+          default:
+            showFeatureModal(featureName);
+        }
       }
+    }
+
+    // Feature demo functions
+    function showBodyScanDemo() {
+      alert('🧬 Full Body Scan Demo\n\nThis feature would:\n• Scan your vital signs\n• Analyze body composition\n• Detect potential health issues\n• Generate comprehensive health report\n\nComing soon with AI-powered analysis!');
+    }
+
+    function showVoiceAnalysisDemo() {
+      alert('🎤 Voice Analysis Demo\n\nThis feature would:\n• Analyze voice patterns for health indicators\n• Detect stress levels from speech\n• Monitor respiratory health\n• Track emotional well-being\n\nAdvanced AI voice processing coming soon!');
+    }
+
+    function showFaceScanDemo() {
+      alert('📸 Face Health Read Demo\n\nThis feature would:\n• Analyze facial features for health signs\n• Detect skin conditions\n• Monitor stress indicators\n• Track overall wellness\n\nFacial recognition health analysis coming soon!');
+    }
+
+    function showMedicationReminderDemo() {
+      alert('💊 Medication Reminder Demo\n\nThis feature would:\n• Set custom medication schedules\n• Send smart notifications\n• Track adherence\n• Monitor side effects\n\nSmart medication management coming soon!');
+    }
+
+    function showDiabetesBPDemo() {
+      alert('📈 Diabetes & BP Advisor Demo\n\nThis feature would:\n• Monitor blood sugar levels\n• Track blood pressure trends\n• Provide personalized advice\n• Alert for concerning patterns\n\nAdvanced health monitoring coming soon!');
     }
 
     function showFeatureModal(featureName) {

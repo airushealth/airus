@@ -6,6 +6,23 @@ const path = require('path');
 app.use(express.json());
 app.use(express.static('public')); // serves HTML/CSS/JS from /public
 
+// Set view engine for EJS templates
+app.set('view engine', 'ejs');
+app.set('views', './views');
+
+// Main routes
+app.get('/', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'index.html'));
+});
+
+app.get('/about', (req, res) => {
+  res.render('about');
+});
+
+app.get('/health', (req, res) => {
+  res.render('health');
+});
+
 // Route for symptom checker
 app.get('/scan', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'scan.html'));
