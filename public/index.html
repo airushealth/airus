@@ -706,28 +706,28 @@
           <h3 class="category-title">Wellness & Lifestyle</h3>
         </div>
         <div class="feature-list">
-          <div class="feature-item" onclick="navigateToFeature('AI Diet Planner', '#')">
+          <div class="feature-item" onclick="navigateToFeature('AI Diet Planner', '/diet-planner.html')">
             <div class="feature-icon">🍽️</div>
             <div class="feature-content">
               <h4>AI Diet Planner</h4>
               <p>Personalized nutrition recommendations</p>
             </div>
           </div>
-          <div class="feature-item" onclick="navigateToFeature('Fitness Coach', '#')">
+          <div class="feature-item" onclick="navigateToFeature('Fitness Coach', '/fitness-coach.html')">
             <div class="feature-icon">🏋️</div>
             <div class="feature-content">
               <h4>Fitness Coach</h4>
               <p>Smart workout plans tailored for you</p>
             </div>
           </div>
-          <div class="feature-item" onclick="navigateToFeature('Mental Wellness', '#')">
+          <div class="feature-item" onclick="navigateToFeature('Mental Wellness', '/mental-wellness.html')">
             <div class="feature-icon">🧘</div>
             <div class="feature-content">
               <h4>Mental Wellness</h4>
               <p>Mindfulness and stress management</p>
             </div>
           </div>
-          <div class="feature-item" onclick="navigateToFeature('Sleep Analyzer', '#')">
+          <div class="feature-item" onclick="navigateToFeature('Sleep Analyzer', '/sleep-analyzer.html')">
             <div class="feature-icon">🛌</div>
             <div class="feature-content">
               <h4>Sleep Analyzer</h4>
@@ -997,7 +997,7 @@
       }
       
       // Navigate to different pages
-      if (url === '/scan') {
+      if (url && url !== '#') {
         window.location.href = url;
       } else {
         // For demo features, show modal or alert

@@ -1,0 +1,617 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sleep Analyzer - AiRus</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      --accent-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+      --success-gradient: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+      --sleep-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      --dark-bg: #0a0a0f;
+      --card-bg: rgba(255, 255, 255, 0.05);
+      --text-primary: #ffffff;
+      --text-secondary: #b8b8d1;
+      --border-color: rgba(255, 255, 255, 0.1);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--dark-bg);
+      color: var(--text-primary);
+      min-height: 100vh;
+      padding: 2rem;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(circle at 20% 20%, rgba(102, 126, 234, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(118, 75, 162, 0.1) 0%, transparent 50%);
+      z-index: -1;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 24px;
+      padding: 2rem;
+      backdrop-filter: blur(10px);
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .header h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      background: var(--sleep-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.5rem;
+    }
+
+    .sleep-form {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .form-group label {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .form-group input, .form-group select, .form-group textarea {
+      padding: 0.8rem;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      background: var(--card-bg);
+      color: var(--text-primary);
+      font-size: 1rem;
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .quality-buttons {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .quality-btn {
+      padding: 0.8rem;
+      border: 2px solid var(--border-color);
+      border-radius: 12px;
+      background: transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    .quality-btn.active {
+      border-color: #667eea;
+      background: rgba(102, 126, 234, 0.1);
+      color: var(--text-primary);
+    }
+
+    .analyze-btn {
+      width: 100%;
+      padding: 1rem 2rem;
+      background: var(--sleep-gradient);
+      border: none;
+      border-radius: 50px;
+      color: white;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .analyze-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .results {
+      display: none;
+      margin-top: 2rem;
+    }
+
+    .results.show {
+      display: block;
+    }
+
+    .result-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .result-card h3 {
+      color: var(--text-primary);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .sleep-score {
+      text-align: center;
+      padding: 2rem;
+      background: var(--card-bg);
+      border-radius: 16px;
+      margin-bottom: 2rem;
+    }
+
+    .score-circle {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, #667eea 0%, #764ba2 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+      position: relative;
+    }
+
+    .score-circle::before {
+      content: '';
+      width: 120px;
+      height: 120px;
+      background: var(--dark-bg);
+      border-radius: 50%;
+      position: absolute;
+    }
+
+    .score-text {
+      font-size: 2rem;
+      font-weight: 700;
+      z-index: 1;
+    }
+
+    .recommendations {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .recommendation-item {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.5rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .recommendation-icon {
+      font-size: 1.5rem;
+      background: var(--sleep-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .back-btn {
+      position: fixed;
+      top: 2rem;
+      left: 2rem;
+      background: var(--secondary-gradient);
+      border: none;
+      color: white;
+      padding: 0.7rem 1.5rem;
+      border-radius: 50px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .sleep-tips {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 2rem;
+      margin-top: 2rem;
+    }
+
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .tip-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+
+    .tip-card h4 {
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        margin: 1rem;
+        padding: 1.5rem;
+      }
+
+      .quality-buttons {
+        grid-template-columns: 1fr;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <button class="back-btn" onclick="window.location.href='/'">
+    <i class="fas fa-arrow-left"></i> Back to Home
+  </button>
+
+  <div class="container">
+    <div class="header">
+      <h1>🛌 Sleep Analyzer</h1>
+      <p>Analyze your sleep patterns and get personalized recommendations for better rest</p>
+    </div>
+
+    <div class="sleep-form">
+      <form id="sleepForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="bedtime">Bedtime</label>
+            <input type="time" id="bedtime" name="bedtime" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="wake_time">Wake Time</label>
+            <input type="time" id="wake_time" name="wake_time" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="fall_asleep_time">Time to Fall Asleep (minutes)</label>
+            <input type="number" id="fall_asleep_time" name="fall_asleep_time" min="1" max="120" placeholder="e.g., 15" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="wake_count">Night Wakings</label>
+            <select id="wake_count" name="wake_count" required>
+              <option value="">Select</option>
+              <option value="0">None</option>
+              <option value="1">1 time</option>
+              <option value="2">2 times</option>
+              <option value="3">3+ times</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Sleep Quality (1 = Poor, 5 = Excellent)</label>
+          <div class="quality-buttons">
+            <button type="button" class="quality-btn" data-value="1">1<br>Poor</button>
+            <button type="button" class="quality-btn" data-value="2">2<br>Fair</button>
+            <button type="button" class="quality-btn" data-value="3">3<br>Good</button>
+            <button type="button" class="quality-btn" data-value="4">4<br>Very Good</button>
+            <button type="button" class="quality-btn" data-value="5">5<br>Excellent</button>
+          </div>
+          <input type="hidden" id="sleep_quality" name="sleep_quality" required>
+        </div>
+
+        <div class="form-group">
+          <label for="factors">Factors Affecting Sleep (optional)</label>
+          <textarea id="factors" name="factors" placeholder="e.g., stress, caffeine, exercise, room temperature, noise..."></textarea>
+        </div>
+
+        <button type="submit" class="analyze-btn">
+          <i class="fas fa-chart-line"></i> Analyze My Sleep
+        </button>
+      </form>
+    </div>
+
+    <div id="results" class="results">
+      <div class="sleep-score">
+        <div class="score-circle">
+          <div class="score-text" id="sleepScore">85</div>
+        </div>
+        <h3>Sleep Quality Score</h3>
+        <p id="scoreDescription">Good sleep quality with room for improvement</p>
+      </div>
+
+      <div class="result-card">
+        <h3><i class="fas fa-clock"></i> Sleep Analysis</h3>
+        <div id="sleepAnalysis"></div>
+      </div>
+
+      <div class="result-card">
+        <h3><i class="fas fa-lightbulb"></i> Personalized Recommendations</h3>
+        <div class="recommendations" id="recommendations"></div>
+      </div>
+    </div>
+
+    <div class="sleep-tips">
+      <h3><i class="fas fa-moon"></i> General Sleep Hygiene Tips</h3>
+      <div class="tips-grid">
+        <div class="tip-card">
+          <h4>🌅 Consistent Schedule</h4>
+          <p>Go to bed and wake up at the same time every day, even on weekends.</p>
+        </div>
+        <div class="tip-card">
+          <h4>📱 Screen Time</h4>
+          <p>Avoid screens 1 hour before bedtime. Blue light can interfere with melatonin.</p>
+        </div>
+        <div class="tip-card">
+          <h4>🌡️ Room Environment</h4>
+          <p>Keep your bedroom cool (65-68°F), dark, and quiet for optimal sleep.</p>
+        </div>
+        <div class="tip-card">
+          <h4>☕ Caffeine Timing</h4>
+          <p>Avoid caffeine 6 hours before bedtime as it can disrupt sleep patterns.</p>
+        </div>
+        <div class="tip-card">
+          <h4>🧘 Relaxation</h4>
+          <p>Practice relaxation techniques like deep breathing or meditation before bed.</p>
+        </div>
+        <div class="tip-card">
+          <h4>🏃‍♀️ Exercise</h4>
+          <p>Regular exercise improves sleep quality, but avoid vigorous activity before bed.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Quality button selection
+    document.querySelectorAll('.quality-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.quality-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        document.getElementById('sleep_quality').value = this.dataset.value;
+      });
+    });
+
+    // Form submission
+    document.getElementById('sleepForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      analyzeSleep();
+    });
+
+    function analyzeSleep() {
+      const formData = new FormData(document.getElementById('sleepForm'));
+      const data = Object.fromEntries(formData);
+
+      const analysis = calculateSleepMetrics(data);
+      displayResults(analysis, data);
+
+      document.getElementById('results').classList.add('show');
+      document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function calculateSleepMetrics(data) {
+      const bedtime = new Date(`2000-01-01 ${data.bedtime}`);
+      const wakeTime = new Date(`2000-01-01 ${data.wake_time}`);
+      
+      // Handle overnight sleep
+      if (wakeTime < bedtime) {
+        wakeTime.setDate(wakeTime.getDate() + 1);
+      }
+
+      const totalSleepTime = (wakeTime - bedtime) / (1000 * 60 * 60); // hours
+      const fallAsleepTime = parseInt(data.fall_asleep_time) / 60; // convert to hours
+      const actualSleepTime = totalSleepTime - fallAsleepTime;
+      
+      const sleepQuality = parseInt(data.sleep_quality);
+      const wakeCount = parseInt(data.wake_count);
+
+      // Calculate sleep score (0-100)
+      let score = 100;
+      
+      // Deduct for insufficient sleep
+      if (actualSleepTime < 7) score -= (7 - actualSleepTime) * 10;
+      if (actualSleepTime > 9) score -= (actualSleepTime - 9) * 5;
+      
+      // Deduct for long time to fall asleep
+      if (fallAsleepTime > 0.5) score -= (fallAsleepTime - 0.5) * 20;
+      
+      // Deduct for night wakings
+      score -= wakeCount * 10;
+      
+      // Adjust for perceived quality
+      score = (score + sleepQuality * 10) / 2;
+      
+      score = Math.max(0, Math.min(100, Math.round(score)));
+
+      return {
+        totalSleepTime: totalSleepTime.toFixed(1),
+        actualSleepTime: actualSleepTime.toFixed(1),
+        fallAsleepTime: fallAsleepTime.toFixed(1),
+        sleepEfficiency: ((actualSleepTime / totalSleepTime) * 100).toFixed(1),
+        score: score,
+        sleepQuality: sleepQuality,
+        wakeCount: wakeCount
+      };
+    }
+
+    function displayResults(analysis, data) {
+      // Update sleep score
+      document.getElementById('sleepScore').textContent = analysis.score;
+      
+      const scoreDescriptions = {
+        excellent: "Excellent sleep quality! Keep up the great habits.",
+        good: "Good sleep quality with room for minor improvements.",
+        fair: "Fair sleep quality. Consider implementing some improvements.",
+        poor: "Poor sleep quality. Significant improvements recommended."
+      };
+      
+      let scoreCategory;
+      if (analysis.score >= 85) scoreCategory = 'excellent';
+      else if (analysis.score >= 70) scoreCategory = 'good';
+      else if (analysis.score >= 50) scoreCategory = 'fair';
+      else scoreCategory = 'poor';
+      
+      document.getElementById('scoreDescription').textContent = scoreDescriptions[scoreCategory];
+
+      // Display analysis
+      document.getElementById('sleepAnalysis').innerHTML = `
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+          <div style="text-align: center; padding: 1rem; background: rgba(255,255,255,0.03); border-radius: 8px;">
+            <div style="font-size: 1.5rem; font-weight: bold; color: var(--text-primary);">${analysis.totalSleepTime}h</div>
+            <div style="color: var(--text-secondary); font-size: 0.9rem;">Time in Bed</div>
+          </div>
+          <div style="text-align: center; padding: 1rem; background: rgba(255,255,255,0.03); border-radius: 8px;">
+            <div style="font-size: 1.5rem; font-weight: bold; color: var(--text-primary);">${analysis.actualSleepTime}h</div>
+            <div style="color: var(--text-secondary); font-size: 0.9rem;">Actual Sleep</div>
+          </div>
+          <div style="text-align: center; padding: 1rem; background: rgba(255,255,255,0.03); border-radius: 8px;">
+            <div style="font-size: 1.5rem; font-weight: bold; color: var(--text-primary);">${analysis.sleepEfficiency}%</div>
+            <div style="color: var(--text-secondary); font-size: 0.9rem;">Sleep Efficiency</div>
+          </div>
+          <div style="text-align: center; padding: 1rem; background: rgba(255,255,255,0.03); border-radius: 8px;">
+            <div style="font-size: 1.5rem; font-weight: bold; color: var(--text-primary);">${Math.round(parseFloat(analysis.fallAsleepTime) * 60)}min</div>
+            <div style="color: var(--text-secondary); font-size: 0.9rem;">Time to Sleep</div>
+          </div>
+        </div>
+      `;
+
+      // Display recommendations
+      const recommendations = generateRecommendations(analysis, data);
+      document.getElementById('recommendations').innerHTML = recommendations.map(rec => `
+        <div class="recommendation-item">
+          <div class="recommendation-icon">${rec.icon}</div>
+          <div>
+            <h4 style="color: var(--text-primary); margin-bottom: 0.5rem;">${rec.title}</h4>
+            <p style="color: var(--text-secondary);">${rec.description}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function generateRecommendations(analysis, data) {
+      const recommendations = [];
+
+      if (parseFloat(analysis.actualSleepTime) < 7) {
+        recommendations.push({
+          icon: '⏰',
+          title: 'Increase Sleep Duration',
+          description: 'Aim for 7-9 hours of sleep per night. Consider going to bed earlier or adjusting your wake time.'
+        });
+      }
+
+      if (parseFloat(analysis.fallAsleepTime) > 0.5) {
+        recommendations.push({
+          icon: '🧘',
+          title: 'Improve Sleep Onset',
+          description: 'Try relaxation techniques like deep breathing, meditation, or reading before bed to fall asleep faster.'
+        });
+      }
+
+      if (analysis.wakeCount > 1) {
+        recommendations.push({
+          icon: '🌙',
+          title: 'Reduce Night Wakings',
+          description: 'Keep your bedroom cool and dark. Avoid large meals and liquids close to bedtime.'
+        });
+      }
+
+      if (analysis.sleepQuality < 4) {
+        recommendations.push({
+          icon: '🛏️',
+          title: 'Optimize Sleep Environment',
+          description: 'Ensure your mattress and pillows are comfortable. Consider blackout curtains and white noise.'
+        });
+      }
+
+      if (parseFloat(analysis.sleepEfficiency) < 85) {
+        recommendations.push({
+          icon: '📱',
+          title: 'Limit Bedroom Activities',
+          description: 'Use your bed only for sleep and intimacy. Avoid screens, work, or eating in bed.'
+        });
+      }
+
+      // Add general recommendations if no specific issues
+      if (recommendations.length === 0) {
+        recommendations.push({
+          icon: '✨',
+          title: 'Maintain Good Habits',
+          description: 'Your sleep patterns look good! Continue with your current routine and stay consistent.'
+        });
+      }
+
+      return recommendations;
+    }
+
+    // Save sleep data to localStorage
+    function saveSleepData(data, analysis) {
+      const today = new Date().toDateString();
+      const sleepRecord = {
+        date: today,
+        data: data,
+        analysis: analysis
+      };
+      
+      let sleepHistory = JSON.parse(localStorage.getItem('sleep_history') || '[]');
+      sleepHistory = sleepHistory.filter(record => record.date !== today); // Remove existing entry for today
+      sleepHistory.push(sleepRecord);
+      
+      // Keep only last 30 days
+      if (sleepHistory.length > 30) {
+        sleepHistory = sleepHistory.slice(-30);
+      }
+      
+      localStorage.setItem('sleep_history', JSON.stringify(sleepHistory));
+    }
+  </script>
+</body>
+</html>

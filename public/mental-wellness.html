@@ -1,0 +1,545 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mental Wellness - AiRus</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      --accent-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+      --success-gradient: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+      --calm-gradient: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+      --dark-bg: #0a0a0f;
+      --card-bg: rgba(255, 255, 255, 0.05);
+      --text-primary: #ffffff;
+      --text-secondary: #b8b8d1;
+      --border-color: rgba(255, 255, 255, 0.1);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--dark-bg);
+      color: var(--text-primary);
+      min-height: 100vh;
+      padding: 2rem;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(circle at 20% 20%, rgba(168, 237, 234, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(254, 214, 227, 0.1) 0%, transparent 50%);
+      z-index: -1;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 24px;
+      padding: 2rem;
+      backdrop-filter: blur(10px);
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .header h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      background: var(--calm-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.5rem;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .feature-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 2rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    .feature-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      background: var(--calm-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .feature-card h3 {
+      color: var(--text-primary);
+      margin-bottom: 1rem;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .feature-card p {
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .mood-tracker {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .mood-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+
+    .mood-btn {
+      background: transparent;
+      border: 2px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      color: var(--text-secondary);
+      font-size: 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .mood-btn:hover, .mood-btn.active {
+      border-color: var(--calm-gradient);
+      background: rgba(168, 237, 234, 0.1);
+      color: var(--text-primary);
+    }
+
+    .mood-btn span {
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .breathing-exercise {
+      display: none;
+      text-align: center;
+      padding: 2rem;
+      background: var(--card-bg);
+      border-radius: 16px;
+      margin: 2rem 0;
+    }
+
+    .breathing-circle {
+      width: 200px;
+      height: 200px;
+      border: 3px solid;
+      border-image: var(--calm-gradient) 1;
+      border-radius: 50%;
+      margin: 2rem auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      font-weight: 600;
+      transition: all 4s ease-in-out;
+    }
+
+    .breathing-circle.inhale {
+      transform: scale(1.3);
+      background: rgba(168, 237, 234, 0.1);
+    }
+
+    .breathing-circle.exhale {
+      transform: scale(1);
+      background: rgba(254, 214, 227, 0.1);
+    }
+
+    .meditation-timer {
+      display: none;
+      text-align: center;
+      padding: 2rem;
+      background: var(--card-bg);
+      border-radius: 16px;
+      margin: 2rem 0;
+    }
+
+    .timer-display {
+      font-size: 3rem;
+      font-weight: 700;
+      margin: 2rem 0;
+      color: var(--text-primary);
+    }
+
+    .timer-controls {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .control-btn {
+      background: var(--calm-gradient);
+      border: none;
+      color: white;
+      padding: 0.8rem 1.5rem;
+      border-radius: 50px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .control-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .back-btn {
+      position: fixed;
+      top: 2rem;
+      left: 2rem;
+      background: var(--secondary-gradient);
+      border: none;
+      color: white;
+      padding: 0.7rem 1.5rem;
+      border-radius: 50px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .tips-section {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 2rem;
+      margin-top: 2rem;
+    }
+
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .tip-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+
+    .tip-card h4 {
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        margin: 1rem;
+        padding: 1.5rem;
+      }
+
+      .mood-options {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <button class="back-btn" onclick="window.location.href='/'">
+    <i class="fas fa-arrow-left"></i> Back to Home
+  </button>
+
+  <div class="container">
+    <div class="header">
+      <h1>🧘 Mental Wellness Hub</h1>
+      <p>Take care of your mental health with mindfulness and stress management tools</p>
+    </div>
+
+    <div class="mood-tracker">
+      <h3><i class="fas fa-heart"></i> Daily Mood Check-in</h3>
+      <p>How are you feeling today?</p>
+      <div class="mood-options">
+        <button class="mood-btn" data-mood="excellent">
+          😊<span>Excellent</span>
+        </button>
+        <button class="mood-btn" data-mood="good">
+          🙂<span>Good</span>
+        </button>
+        <button class="mood-btn" data-mood="okay">
+          😐<span>Okay</span>
+        </button>
+        <button class="mood-btn" data-mood="low">
+          😔<span>Low</span>
+        </button>
+        <button class="mood-btn" data-mood="stressed">
+          😰<span>Stressed</span>
+        </button>
+      </div>
+      <div id="moodFeedback" style="margin-top: 1rem; padding: 1rem; background: rgba(255,255,255,0.05); border-radius: 8px; display: none;"></div>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card" onclick="startBreathingExercise()">
+        <div class="feature-icon">🫁</div>
+        <h3>Breathing Exercise</h3>
+        <p>Guided breathing exercises to reduce stress and anxiety. Practice deep breathing techniques.</p>
+      </div>
+
+      <div class="feature-card" onclick="startMeditation()">
+        <div class="feature-icon">🧘‍♀️</div>
+        <h3>Meditation Timer</h3>
+        <p>Set a peaceful meditation session with customizable timers and calming guidance.</p>
+      </div>
+
+      <div class="feature-card" onclick="showJournal()">
+        <div class="feature-icon">📝</div>
+        <h3>Mindfulness Journal</h3>
+        <p>Reflect on your thoughts and feelings. Write down your daily gratitude and insights.</p>
+      </div>
+
+      <div class="feature-card" onclick="showStressTips()">
+        <div class="feature-icon">🌱</div>
+        <h3>Stress Management</h3>
+        <p>Learn effective techniques to manage stress and improve your overall well-being.</p>
+      </div>
+    </div>
+
+    <div id="breathingExercise" class="breathing-exercise">
+      <h3>Deep Breathing Exercise</h3>
+      <p>Follow the circle with your breath. Inhale as it grows, exhale as it shrinks.</p>
+      <div id="breathingCircle" class="breathing-circle">Breathe</div>
+      <button class="control-btn" onclick="toggleBreathing()">Start</button>
+      <button class="control-btn" onclick="stopBreathing()">Stop</button>
+    </div>
+
+    <div id="meditationTimer" class="meditation-timer">
+      <h3>Meditation Session</h3>
+      <div class="timer-display" id="timerDisplay">05:00</div>
+      <div class="timer-controls">
+        <button class="control-btn" onclick="setTimer(5)">5 min</button>
+        <button class="control-btn" onclick="setTimer(10)">10 min</button>
+        <button class="control-btn" onclick="setTimer(15)">15 min</button>
+        <button class="control-btn" onclick="toggleTimer()">Start</button>
+        <button class="control-btn" onclick="resetTimer()">Reset</button>
+      </div>
+    </div>
+
+    <div class="tips-section">
+      <h3><i class="fas fa-lightbulb"></i> Mental Wellness Tips</h3>
+      <div class="tips-grid">
+        <div class="tip-card">
+          <h4>🌅 Morning Routine</h4>
+          <p>Start your day with 5 minutes of mindfulness or gratitude practice.</p>
+        </div>
+        <div class="tip-card">
+          <h4>📱 Digital Detox</h4>
+          <p>Take regular breaks from screens and social media to reduce overwhelm.</p>
+        </div>
+        <div class="tip-card">
+          <h4>🚶‍♀️ Nature Connection</h4>
+          <p>Spend time outdoors daily. Nature has proven benefits for mental health.</p>
+        </div>
+        <div class="tip-card">
+          <h4>😴 Sleep Hygiene</h4>
+          <p>Maintain a consistent sleep schedule and create a calming bedtime routine.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let breathingInterval;
+    let breathingActive = false;
+    let meditationInterval;
+    let timerActive = false;
+    let timeLeft = 300; // 5 minutes in seconds
+
+    // Mood tracking
+    document.querySelectorAll('.mood-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        
+        const mood = this.dataset.mood;
+        showMoodFeedback(mood);
+        
+        // Save mood to localStorage
+        const today = new Date().toDateString();
+        localStorage.setItem(`mood_${today}`, mood);
+      });
+    });
+
+    function showMoodFeedback(mood) {
+      const feedback = document.getElementById('moodFeedback');
+      const responses = {
+        excellent: "Wonderful! You're having a great day. Keep up the positive energy! 🌟",
+        good: "That's great to hear! Consider doing something you enjoy to maintain this mood. 😊",
+        okay: "Thanks for checking in. Maybe try a short breathing exercise or listen to your favorite music. 🎵",
+        low: "I understand you're having a tough time. Consider talking to someone you trust or trying a mindfulness exercise. 💙",
+        stressed: "Stress is challenging. Try our breathing exercise or take a short walk. Remember, it's okay to take breaks. 🌿"
+      };
+      
+      feedback.innerHTML = responses[mood];
+      feedback.style.display = 'block';
+    }
+
+    function startBreathingExercise() {
+      document.getElementById('breathingExercise').style.display = 'block';
+      document.getElementById('breathingExercise').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function toggleBreathing() {
+      if (breathingActive) {
+        stopBreathing();
+      } else {
+        breathingActive = true;
+        const circle = document.getElementById('breathingCircle');
+        
+        breathingInterval = setInterval(() => {
+          circle.classList.add('inhale');
+          circle.textContent = 'Inhale';
+          
+          setTimeout(() => {
+            circle.classList.remove('inhale');
+            circle.classList.add('exhale');
+            circle.textContent = 'Exhale';
+            
+            setTimeout(() => {
+              circle.classList.remove('exhale');
+            }, 4000);
+          }, 4000);
+        }, 8000);
+        
+        // Start immediately
+        circle.classList.add('inhale');
+        circle.textContent = 'Inhale';
+      }
+    }
+
+    function stopBreathing() {
+      breathingActive = false;
+      clearInterval(breathingInterval);
+      const circle = document.getElementById('breathingCircle');
+      circle.classList.remove('inhale', 'exhale');
+      circle.textContent = 'Breathe';
+    }
+
+    function startMeditation() {
+      document.getElementById('meditationTimer').style.display = 'block';
+      document.getElementById('meditationTimer').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function setTimer(minutes) {
+      timeLeft = minutes * 60;
+      updateTimerDisplay();
+    }
+
+    function toggleTimer() {
+      if (timerActive) {
+        clearInterval(meditationInterval);
+        timerActive = false;
+      } else {
+        timerActive = true;
+        meditationInterval = setInterval(() => {
+          timeLeft--;
+          updateTimerDisplay();
+          
+          if (timeLeft <= 0) {
+            clearInterval(meditationInterval);
+            timerActive = false;
+            alert('Meditation session complete! Well done! 🧘‍♀️');
+          }
+        }, 1000);
+      }
+    }
+
+    function resetTimer() {
+      clearInterval(meditationInterval);
+      timerActive = false;
+      timeLeft = 300;
+      updateTimerDisplay();
+    }
+
+    function updateTimerDisplay() {
+      const minutes = Math.floor(timeLeft / 60);
+      const seconds = timeLeft % 60;
+      document.getElementById('timerDisplay').textContent = 
+        `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+    }
+
+    function showJournal() {
+      const journalContent = prompt("Take a moment to reflect. What are you grateful for today? Write your thoughts:");
+      if (journalContent) {
+        const today = new Date().toDateString();
+        localStorage.setItem(`journal_${today}`, journalContent);
+        alert("Your journal entry has been saved. Thank you for taking time to reflect! 📝");
+      }
+    }
+
+    function showStressTips() {
+      alert(`🌱 Quick Stress Relief Tips:
+
+1. Take 3 deep breaths
+2. Progressive muscle relaxation
+3. Go for a 5-minute walk
+4. Listen to calming music
+5. Practice gratitude
+6. Connect with a friend
+7. Try the 5-4-3-2-1 grounding technique
+
+Remember: It's okay to not be okay. Seek professional help if you need it.`);
+    }
+
+    // Load today's mood if exists
+    window.addEventListener('load', function() {
+      const today = new Date().toDateString();
+      const savedMood = localStorage.getItem(`mood_${today}`);
+      if (savedMood) {
+        const moodBtn = document.querySelector(`[data-mood="${savedMood}"]`);
+        if (moodBtn) {
+          moodBtn.classList.add('active');
+          showMoodFeedback(savedMood);
+        }
+      }
+    });
+  </script>
+</body>
+</html>
